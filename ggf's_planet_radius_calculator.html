@@ -98,6 +98,7 @@
 
         // Degrees to radians conversion factor
         const f = Math.PI / 180;
+        ls = [{"p1Lat":"73.17","p1Lon":"127.19","p2Lat":"70.77","p2Lon":"130.41","dist":"700","planet":"","glyphs":""}]; // default
 
         // Function to calculate radius and circumference
         function calculate(row) {
@@ -202,7 +203,7 @@
 
         // Load table data from localStorage
         function loadFromLocalStorage() {
-            const data = JSON.parse(localStorage.getItem('planetTableData') || '[]');
+            const data = (d => d.length ? d : ls)(JSON.parse(localStorage.getItem('planetTableData') || '[]'));
             data.forEach(rowData => {
                 const tbody = document.querySelector('#planetTable tbody');
                 const newRow = document.createElement('tr');
